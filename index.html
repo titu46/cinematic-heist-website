@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEIST | Crime Drama Series</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-black text-white overflow-x-hidden">
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-black z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="text-6xl font-bold mb-4 heist-countdown">05:00</div>
+            <div class="text-2xl tracking-widest">OPERATION INITIATED</div>
+            <div class="mt-4 w-64 h-1 bg-gray-800 rounded-full overflow-hidden">
+                <div class="h-full bg-red-600 loading-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-40 navbar-blur">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-3xl font-bold tracking-widest text-red-600">⧗ HEIST</div>
+            <div class="hidden md:flex gap-8">
+                <a href="#home" class="nav-link hover:text-red-600 transition">HOME</a>
+                <a href="#characters" class="nav-link hover:text-red-600 transition">CHARACTERS</a>
+                <a href="#story" class="nav-link hover:text-red-600 transition">STORY</a>
+                <a href="#gallery" class="nav-link hover:text-red-600 transition">GALLERY</a>
+                <a href="#contact" class="nav-link hover:text-red-600 transition">CONTACT</a>
+            </div>
+            <button id="musicToggle" class="px-4 py-2 border border-red-600 text-red-600 hover:bg-red-600 hover:text-black transition">🔊 MUSIC</button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="min-h-screen relative overflow-hidden pt-20">
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0 parallax-bg" style="background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 70%);"></div>
+        
+        <div class="relative z-10 h-screen flex flex-col justify-center items-center text-center">
+            <div class="hero-title">
+                <h1 class="text-7xl md:text-8xl font-black tracking-wider mb-4">
+                    <span class="text-red-600">HEIST</span>
+                </h1>
+                <div class="text-2xl md:text-4xl text-gray-400 tracking-widest mb-8 hero-subtitle">THE ULTIMATE CRIME SAGA</div>
+            </div>
+            
+            <div class="glass-card p-8 mb-8 max-w-md">
+                <p class="text-gray-300 text-lg mb-6">Coming Soon - An epic tale of cunning, strategy, and redemption</p>
+                <button class="cta-button">WATCH TRAILER</button>
+            </div>
+
+            <div class="absolute bottom-10 animate-bounce">
+                <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Page -->
+    <section id="characters" class="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-6xl font-black text-center mb-4 text-red-600 section-title">THE CREW</h2>
+            <p class="text-center text-gray-400 mb-16 text-xl">Meet the masterminds behind the operation</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Character 1 -->
+                <div class="character-card group">
+                    <div class="relative h-80 overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1571847612618-bf2a27b0c4a6?w=400&h=500&fit=crop" alt="The Architect" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="glass-card p-4">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">THE ARCHITECT</h3>
+                        <p class="text-gray-300 text-sm">Master strategist and operation leader</p>
+                    </div>
+                </div>
+
+                <!-- Character 2 -->
+                <div class="character-card group">
+                    <div class="relative h-80 overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop" alt="The Hacker" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="glass-card p-4">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">THE HACKER</h3>
+                        <p class="text-gray-300 text-sm">Tech genius and security expert</p>
+                    </div>
+                </div>
+
+                <!-- Character 3 -->
+                <div class="character-card group">
+                    <div class="relative h-80 overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=500&fit=crop" alt="The Thief" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="glass-card p-4">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">THE THIEF</h3>
+                        <p class="text-gray-300 text-sm">Legendary heist specialist</p>
+                    </div>
+                </div>
+
+                <!-- Character 4 -->
+                <div class="character-card group">
+                    <div class="relative h-80 overflow-hidden rounded-lg mb-4">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=500&fit=crop" alt="The Insider" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    </div>
+                    <div class="glass-card p-4">
+                        <h3 class="text-xl font-bold text-red-600 mb-2">THE INSIDER</h3>
+                        <p class="text-gray-300 text-sm">Deep cover operative</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story/Timeline Page -->
+    <section id="story" class="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-6xl font-black text-center mb-4 text-red-600 section-title">THE OPERATION</h2>
+            <p class="text-center text-gray-400 mb-16 text-xl">A meticulous plan unfolds...</p>
+            
+            <div class="timeline">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content glass-card p-8 ml-8">
+                        <h3 class="text-2xl font-bold text-red-600 mb-3">PHASE 1: RECONNAISSANCE</h3>
+                        <p class="text-gray-300">The team gathers intelligence on the target. Every detail matters. Every movement is calculated. Success depends on knowing the enemy better than they know themselves.</p>
+                        <span class="text-gray-500 text-sm mt-4 block">Week 1-2</span>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content glass-card p-8 ml-8">
+                        <h3 class="text-2xl font-bold text-red-600 mb-3">PHASE 2: INFILTRATION</h3>
+                        <p class="text-gray-300">Operatives are positioned. Aliases established. Trust is built layer by layer. One mistake and everything crumbles. The tension mounts with each passing day.</p>
+                        <span class="text-gray-500 text-sm mt-4 block">Week 3-4</span>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content glass-card p-8 ml-8">
+                        <h3 class="text-2xl font-bold text-red-600 mb-3">PHASE 3: EXECUTION</h3>
+                        <p class="text-gray-300">The moment arrives. All systems activate simultaneously. Technology, psychology, and nerves of steel converge. The heist is underway. There's no turning back now.</p>
+                        <span class="text-gray-500 text-sm mt-4 block">Day Zero</span>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content glass-card p-8 ml-8">
+                        <h3 class="text-2xl font-bold text-red-600 mb-3">PHASE 4: EXTRACTION</h3>
+                        <p class="text-gray-300">The operation reaches its climax. Escape routes are activated. Distractions deployed. In the shadows, the team vanishes like ghosts. Did they succeed? The truth awaits.</p>
+                        <span class="text-gray-500 text-sm mt-4 block">Day Zero + 24 Hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Page -->
+    <section id="gallery" class="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-6xl font-black text-center mb-4 text-red-600 section-title">CINEMATIC MOMENTS</h2>
+            <p class="text-center text-gray-400 mb-16 text-xl">Scenes of suspense and intrigue</p>
+            
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1485095329183-d0ddc50893fe?w=500&h=500&fit=crop" alt="Gallery 1" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1486749314714-221aef00ebb9?w=500&h=500&fit=crop" alt="Gallery 2" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514741184776-863fc01da837?w=500&h=500&fit=crop" alt="Gallery 3" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86e81?w=500&h=500&fit=crop" alt="Gallery 4" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&h=500&fit=crop" alt="Gallery 5" class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&h=500&fit=crop" alt="Gallery 6" class="gallery-item">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Join Page -->
+    <section id="contact" class="min-h-screen bg-gradient-to-b from-black via-gray-900 to-black py-20 px-4 flex items-center">
+        <div class="max-w-2xl mx-auto w-full">
+            <h2 class="text-6xl font-black text-center mb-4 text-red-600 section-title">JOIN THE OPERATION</h2>
+            <p class="text-center text-gray-400 mb-16 text-xl">Be part of something legendary</p>
+            
+            <div class="glass-card p-12">
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">CODENAME</label>
+                        <input type="text" placeholder="Enter your alias" class="w-full bg-black bg-opacity-50 border border-red-600 border-opacity-30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">EMAIL</label>
+                        <input type="email" placeholder="your@email.com" class="w-full bg-black bg-opacity-50 border border-red-600 border-opacity-30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">EXPERTISE</label>
+                        <select class="w-full bg-black bg-opacity-50 border border-red-600 border-opacity-30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-red-600 transition" required>
+                            <option value="">Select your specialty...</option>
+                            <option value="strategy">Strategy & Planning</option>
+                            <option value="tech">Technology</option>
+                            <option value="infiltration">Infiltration</option>
+                            <option value="security">Security</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-bold text-gray-300 mb-2">MESSAGE</label>
+                        <textarea placeholder="Tell us why you should be part of the crew..." class="w-full bg-black bg-opacity-50 border border-red-600 border-opacity-30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-red-600 transition h-32 resize-none" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full cta-button py-4 font-bold tracking-widest">SUBMIT APPLICATION</button>
+                </form>
+                
+                <p class="text-center text-gray-500 text-xs mt-8 uppercase">Your information will be encrypted and secure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-red-600 border-opacity-20 py-8 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-gray-400 mb-2">© 2026 HEIST: The Series. All rights reserved.</p>
+            <p class="text-gray-500 text-sm">This is a fictional fan-inspired website. Not affiliated with any official production.</p>
+        </div>
+    </footer>
+
+    <!-- Background Music (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
